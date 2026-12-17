@@ -28,7 +28,7 @@ nav.top{position:sticky;top:0;z-index:5;background:#064e3b;padding:10px 14px;dis
 <h1>Free Lesson Notes, Practicals, Lesson Plans & Curriculum for Nigerian Teachers</h1>
 <p class="sub">Primary 1 / Basic 1 to SS3 — all subjects. Build a complete lesson note and a safe class practical for any class, use original SS3 WAEC/NECO specimen-style practice guides and a 2000–2026 year-band practice archive with answers kept in a separate segment, and open verified curriculum and official examination sources. No payment for POYMTECH guides. No copied notes or specimens.</p>
 <div class="stats"><div class="stat">12 Classes: Pry 1–SS3</div><div class="stat">All Subjects</div><div class="stat">18 Verified Sources</div><div class="stat">Practicals: Pry 1–SS3</div><div class="stat">SS3 WAEC & NECO Practical Guides</div><div class="stat">Practice Archive: 2000–2026 Bands</div><div class="stat">Separate Answer Room</div><div class="stat">Student & Teacher Dashboards</div><div class="stat">Timed CBT</div><div class="stat">WAEC • NECO • JAMB • NABTEB • BECE • Common Entrance</div></div></div></header>
-<nav class="top noprint" aria-label="Main"><a href="#dashboard">Dashboard</a><a href="#library">Library</a><a href="#pathways">Exams</a><a href="#cbt">CBT</a><a href="#builders">Builders</a><a href="#aiTools">AI Drafts</a><a href="#pricing">Free Pricing</a><a href="#legal">Safety & Legal</a><a href="#roadmap">Roadmap</a></nav><main id="main">
+<nav class="top noprint" aria-label="Main"><a href="#lessonBuilder">Lesson Notes</a><a href="#lessonPlan">Lesson Plan</a><a href="#practicals">Practicals</a><a href="#dashboard">Dashboard</a><a href="#library">Library</a><a href="#pathways">Exams</a><a href="#cbt">CBT</a><a href="#builders">Builders</a><a href="#aiTools">AI Drafts</a><a href="#pricing">Free Pricing</a><a href="#legal">Safety & Legal</a><a href="#roadmap">Roadmap</a></nav><main id="main">
 <section class="card noprint"><h2>Find your class & subject</h2>
 <div class="grid"><div><label>Search</label><input id="q" placeholder="e.g. fractions, biology, curriculum"></div>
 <div><label>Level</label><select id="level"><option value="">All levels</option><option>Primary</option><option>Junior Secondary</option><option>Senior Secondary</option><option>All Levels</option></select></div>
@@ -36,20 +36,21 @@ nav.top{position:sticky;top:0;z-index:5;background:#064e3b;padding:10px 14px;dis
 <div class="chips" id="classes"></div><p class="muted" id="subjectLine"></p></section>
 <section class="card"><h2>Verified free resources</h2><p class="muted">Official NERDC, WAEC and NECO sources first. Links checked 17 December 2026; NECO syllabus itself is listed by NECO as a paid school copy, so it is not falsely labelled free. Confirm topics against your school scheme and state SUBEB/Ministry guidance.</p>
 <div class="res" id="resources"></div><p id="none" class="muted" hidden>No resource matches — clear the search.</p></section>
-<section class="card"><h2>Free Lesson Note Builder — any class, subject, topic</h2>
+<section class="card" id="lessonBuilder"><h2>Free Lesson Note Builder — any class, subject, topic</h2>
 <p class="muted">Original printable Nigerian-format lesson note. Edit to match your textbook and scheme before teaching.</p>
 <div class="grid noprint"><div><label>Class</label><select id="bClass"></select></div><div><label>Subject</label><select id="bSubject"></select></div>
 <div><label>Term</label><select id="bTerm"><option>First Term</option><option>Second Term</option><option>Third Term</option></select></div>
 <div><label>Week</label><input id="bWeek" value="Week 1"></div><div><label>Topic</label><input id="bTopic" placeholder="e.g. Fractions"></div>
 <div><label>Sub-topic</label><input id="bSub" placeholder="e.g. Equivalent fractions"></div><div><label>Duration</label><input id="bDur" value="40 minutes"></div>
 <div><label>Your name (optional)</label><input id="bTeacher"></div></div>
-<div class="noprint"><button onclick="build()">Build my lesson note</button> <button class="gold" onclick="window.print()">Print / Save PDF</button> <button onclick="copyNote()">Copy note</button></div>
+<div class="noprint"><button onclick="build()">Build my lesson note</button> <button class="gold" onclick="window.print()">Print / Save PDF</button> <button onclick="copyNote()">Copy note</button> <button onclick="downloadText('out','lesson-note.txt')">Download lesson note</button></div>
 <div class="note" id="out" style="margin-top:14px">Your lesson note will appear here.</div></section>
 
+<section class="card" id="lessonPlan"><h2>Free Lesson Plan Builder — Downloadable</h2><p class="muted">Fill, build, then download as text or print/save PDF.</p><div class="grid noprint"><div><label>Class</label><select id="lpClass"></select></div><div><label>Subject</label><input id="lpSubject" value="Mathematics"></div><div><label>Topic</label><input id="lpTopic" value="Fractions"></div><div><label>Duration</label><input id="lpDur" value="40 minutes"></div><div><label>Date / Week</label><input id="lpDate" value="Week 1"></div><div><label>Teacher</label><input id="lpTeacher" placeholder="Teacher name"></div></div><div class="noprint"><button onclick="buildLessonPlan()">Build lesson plan</button> <button onclick="downloadText('lpOut','lesson-plan.txt')">Download lesson plan</button> <button class="gold" onclick="printOutput('lpOut','Lesson Plan')">Print / Save PDF</button> <button onclick="copyText('lpOut')">Copy</button></div><pre id="lpOut" aria-live="polite"></pre></section>
 <section class="card" id="practicals"><h2>Class Practicals — Primary 1 to SS3, all subjects</h2>
 <p class="muted">Choose class and subject to generate an original, low-cost practical you can do in class. Adapt materials to what your school has. Teacher must supervise; never taste chemicals, connect unsafe electricity, or use sharp/hot equipment without approved safety controls.</p>
 <div class="grid noprint"><div><label>Class</label><select id="pClass"></select></div><div><label>Subject</label><select id="pSubject"></select></div><div><label>Topic (optional)</label><input id="pTopic" placeholder="e.g. Measurement, acids, germination"></div></div>
-<div class="noprint"><button onclick="buildPractical()">Build practical guide</button> <button class="gold" onclick="window.print()">Print / Save PDF</button> <button onclick="copyText('pOut')">Copy practical</button></div>
+<div class="noprint"><button onclick="buildPractical()">Build practical guide</button> <button class="gold" onclick="window.print()">Print / Save PDF</button> <button onclick="copyText('pOut')">Copy practical</button> <button onclick="downloadText('pOut','practical-guide.txt')">Download practical</button></div>
 <div class="note" id="pOut" style="margin-top:14px">Your practical guide will appear here.</div>
 <details><summary>Practical safety and marking checklist for every class</summary><ul><li>State aim, materials, hazards and stop signal before starting.</li><li>Use eye protection/gloves/apron where the activity requires them; wash hands after science, agriculture and food work.</li><li>Record raw observations immediately — do not copy another group or invent readings.</li><li>Repeat measurements where possible, show units, tables, graphs/drawings and calculations.</li><li>Conclusion must answer the aim; mention one source of error and one improvement.</li><li>Mark process, observation, recording, interpretation and safety — not only the final answer.</li></ul></details></section>
 <section class="card" id="ss3"><h2>SS3 WAEC & NECO Practical Specimen-Style Guides</h2>
@@ -99,17 +100,20 @@ nav.top{position:sticky;top:0;z-index:5;background:#064e3b;padding:10px 14px;dis
 
 <section class="card" id="builders"><h2>Scheme of Work &amp; Worksheet Builders</h2>
 <h3>Scheme of Work Builder</h3>
-<div class="grid noprint"><div><label for="sClass">Class</label><select id="sClass"></select></div><div><label for="sSubject">Subject</label><input id="sSubject" placeholder="e.g. Mathematics"></div>
+<div class="grid noprint"><div><label for="sClass">Class</label><select id="sClass"></select></div><div><label for="sSubject">Subject</label><input id="sSubject" value="Mathematics"></div>
 <div><label for="sTerm">Term</label><select id="sTerm"><option>First Term</option><option>Second Term</option><option>Third Term</option></select></div></div>
-<label for="sTopics">Topics — one per line (one week each)</label><textarea id="sTopics" rows="6" placeholder="Number and numeration&#10;Fractions&#10;Decimals&#10;Percentages"></textarea>
-<div class="noprint"><button onclick="buildScheme()">Build scheme</button> <button class="gold" onclick="window.print()">Print / Save PDF</button> <button onclick="copyText('schemeOut')">Copy scheme</button></div>
+<label for="sTopics">Topics — one per line (one week each)</label><textarea id="sTopics" rows="6" >Number and numeration
+Fractions
+Decimals
+Percentages</textarea>
+<div class="noprint"><button onclick="buildScheme()">Build scheme</button> <button class="gold" onclick="window.print()">Print / Save PDF</button> <button onclick="copyText('schemeOut')">Copy scheme</button> <button onclick="downloadText('schemeOut','scheme-of-work.txt')">Download scheme</button></div>
 <div class="note" id="schemeOut" style="margin-top:12px">Your scheme of work will appear here. Confirm every topic against the current NERDC curriculum and your school scheme.</div>
 <h3 style="margin-top:26px">Worksheet Builder</h3>
 <div class="grid noprint"><div><label for="wClass">Class</label><select id="wClass"></select></div><div><label for="wSubject">Subject</label><input id="wSubject" placeholder="e.g. Mathematics"></div>
 <div><label for="wTopic">Topic</label><input id="wTopic" placeholder="e.g. Addition"></div>
 <div><label for="wType">Worksheet type</label><select id="wType"><option>Class exercise</option><option>Homework</option><option>Revision</option><option>Assessment</option></select></div>
 <div><label for="wCount">Questions</label><select id="wCount"><option>5</option><option selected>10</option><option>15</option></select></div></div>
-<div class="noprint"><button onclick="buildWorksheet()">Build worksheet</button> <button class="gold" onclick="window.print()">Print / Save PDF</button> <button onclick="copyText('workOut')">Copy worksheet</button></div>
+<div class="noprint"><button onclick="buildWorksheet()">Build worksheet</button> <button class="gold" onclick="window.print()">Print / Save PDF</button> <button onclick="copyText('workOut')">Copy worksheet</button> <button onclick="downloadText('workOut','worksheet.txt')">Download worksheet</button></div>
 <div class="note" id="workOut" style="margin-top:12px">Your worksheet will appear here, with the teacher answer key kept at the end.</div></section>
 
 <section class="card" id="aiTools"><h2>AI-Labelled Draft Tools <span class="tag">On-device draft assistant</span></h2>
@@ -118,7 +122,7 @@ nav.top{position:sticky;top:0;z-index:5;background:#064e3b;padding:10px 14px;dis
 <div><label for="aiClass">Class</label><select id="aiClass"></select></div>
 <div><label for="aiSubject">Subject</label><input id="aiSubject" placeholder="e.g. Biology"></div>
 <div><label for="aiTopic">Topic / text</label><input id="aiTopic" placeholder="e.g. Photosynthesis"></div></div>
-<div class="noprint"><button onclick="buildAI()">Create AI-labelled draft</button> <button onclick="copyText('aiOut')">Copy draft</button> <button class="gold" onclick="reportIssue()">Report an error in a draft</button></div>
+<div class="noprint"><button onclick="buildAI()">Create AI-labelled draft</button> <button onclick="copyText('aiOut')">Copy draft</button> <button onclick="downloadText('aiOut','ai-draft.txt')">Download draft</button> <button class="gold" onclick="reportIssue()">Report an error in a draft</button></div>
 <div class="note" id="aiOut" style="margin-top:12px">Your labelled draft will appear here.</div></section>
 
 <section class="card" id="pricing"><h2>Pricing — Free</h2>
@@ -418,4 +422,12 @@ if(LS.get('bigtext',false))document.body.classList.add('bigtext');if(LS.get('con
 renderDash();renderLib();renderAdmin();
 
 function copyNote(){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('out').textContent);alert('Copied')}
+
+/* Download/print fixes 17 Dec */
+function downloadText(id,name){const el=document.getElementById(id);let txt=(el.innerText||el.textContent||'').trim();if(!txt){alert('Build it first, then download.');return}const blob=new Blob([txt],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function printOutput(id,title){const el=document.getElementById(id);let txt=(el.innerText||el.textContent||'').trim();if(!txt){alert('Build it first, then print.');return}const w=window.open('','_blank');if(!w){window.print();return}w.document.write('<html><head><title>'+title+'</title><meta name=viewport content="width=device-width,initial-scale=1"><style>body{font-family:Arial,sans-serif;padding:24px;line-height:1.55}pre{white-space:pre-wrap;font:inherit}</style></head><body><h1>'+title+'</h1><pre></pre><script>document.querySelector("pre").textContent=decodeURIComponent("'+encodeURIComponent(txt)+'");window.onload=()=>window.print()<\/script></body></html>');w.document.close()}
+function buildLessonPlan(){const c=lpClass.value,sub=lpSubject.value||'Subject',t=lpTopic.value||'Topic';lpOut.textContent=`LESSON PLAN\nClass: ${c}\nSubject: ${sub}\nTopic: ${t}\nDate / Week: ${lpDate.value}\nDuration: ${lpDur.value}\nTeacher: ${lpTeacher.value||'________________'}\n\nOBJECTIVES\nBy the end, learners should explain ${t}, give examples, and complete an exercise correctly.\n\nMATERIALS\nBoard, textbook, chart, local objects, notebooks.\n\nSTARTER (5 mins)\nAsk questions linking previous knowledge to ${t}.\n\nTEACHER ACTIVITIES\nExplain ${t} step by step with worked examples; ask checking questions.\n\nLEARNER ACTIVITIES\nObserve, answer, practise in pairs, then work independently / class practical where safe.\n\nDIFFERENTIATION\nSupport slow learners with simpler examples; challenge fast learners with extension questions.\n\nASSESSMENT\nOral questions + short written exercise on ${t}.\n\nCLOSURE\nSummarise key points; learners state one thing learnt.\n\nHOMEWORK\nComplete exercise on ${t}; bring a real-life example.\n\nREFLECTION\nWhat worked? What will I improve next lesson?\n\nTeacher signature: ____________  HOD/Head Teacher: ____________`}
+try{lpClass.innerHTML=CLASSES.map(c=>`<option>${c}</option>`).join('')}catch(e){}
+try{build();buildPractical();buildScheme();buildWorksheet();buildLessonPlan();buildAI()}catch(e){console.error(e)}
+document.querySelectorAll('button').forEach(b=>{if(/Print \/ Save PDF/.test(b.textContent)&&!b.getAttribute('onclick').includes('printOutput')){const pre=b.closest('section')?.querySelector('pre');if(pre)b.onclick=()=>printOutput(pre.id,'POYMTECH Teachers')}});document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const pre=b.closest('section')?.querySelector('pre');if(pre&&/build|create/i.test(b.textContent))setTimeout(()=>pre.scrollIntoView({behavior:'smooth',block:'start'}),100)}));
 </script></body></html>
