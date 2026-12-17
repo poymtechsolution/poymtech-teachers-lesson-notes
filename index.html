@@ -23,12 +23,29 @@ nav.top{position:sticky;top:0;z-index:5;background:#064e3b;padding:10px 14px;dis
 .opt{display:block;border:1.5px solid #cbd5d1;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer}.opt input{width:auto;margin-right:8px}
 .small{padding:8px 11px;font-size:14px}body.bigtext{font-size:19px}body.contrast{background:#fff;color:#000}body.contrast .card{border:2px solid #000;box-shadow:none}body.contrast .muted{color:#222}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}html{scroll-behavior:smooth}
+
+.readygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.readycard{border:2px solid #a7f3d0;border-radius:16px;padding:16px;background:#fbfffc;display:flex;flex-direction:column;gap:8px}
+.readycard h3{margin:2px 0;font-size:20px;line-height:1.25}
+.dlrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+button.dl{min-height:56px;font-size:17px;padding:12px 8px;border-radius:14px;width:100%}
+button.dlplan{background:#b45309}
+@media(max-width:420px){.dlrow{grid-template-columns:1fr}button.dl{min-height:58px;font-size:18px}}
 </style></head><body><a class="skip" href="#dashboard">Skip to dashboard</a>
 <header><div class="wrap"><div class="brand">POYMTECH <span>TEACHERS</span></div>
 <h1>Free Lesson Notes, Practicals, Lesson Plans & Curriculum for Nigerian Teachers</h1>
 <p class="sub">Primary 1 / Basic 1 to SS3 — all subjects. Build a complete lesson note and a safe class practical for any class, use original SS3 WAEC/NECO specimen-style practice guides and a 2000–2026 year-band practice archive with answers kept in a separate segment, and open verified curriculum and official examination sources. No payment for POYMTECH guides. No copied notes or specimens.</p>
-<div class="stats"><div class="stat">12 Classes: Pry 1–SS3</div><div class="stat">All Subjects</div><div class="stat">18 Verified Sources</div><div class="stat">Practicals: Pry 1–SS3</div><div class="stat">SS3 WAEC & NECO Practical Guides</div><div class="stat">Practice Archive: 2000–2026 Bands</div><div class="stat">Separate Answer Room</div><div class="stat">Student & Teacher Dashboards</div><div class="stat">Timed CBT</div><div class="stat">WAEC • NECO • JAMB • NABTEB • BECE • Common Entrance</div></div></div></header>
-<nav class="top noprint" aria-label="Main"><a href="#lessonBuilder">Lesson Notes</a><a href="#lessonPlan">Lesson Plan</a><a href="#practicals">Practicals</a><a href="#dashboard">Dashboard</a><a href="#library">Library</a><a href="#pathways">Exams</a><a href="#cbt">CBT</a><a href="#builders">Builders</a><a href="#aiTools">AI Drafts</a><a href="#pricing">Free Pricing</a><a href="#legal">Safety & Legal</a><a href="#roadmap">Roadmap</a></nav><main id="main">
+<div class="stats"><div class="stat">⬇ 132 Ready Notes &amp; Plans</div><div class="stat">12 Classes: Pry 1–SS3</div><div class="stat">All Subjects</div><div class="stat">18 Verified Sources</div><div class="stat">Practicals: Pry 1–SS3</div><div class="stat">SS3 WAEC & NECO Practical Guides</div><div class="stat">Practice Archive: 2000–2026 Bands</div><div class="stat">Separate Answer Room</div><div class="stat">Student & Teacher Dashboards</div><div class="stat">Timed CBT</div><div class="stat">WAEC • NECO • JAMB • NABTEB • BECE • Common Entrance</div></div></div></header>
+<nav class="top noprint" aria-label="Main"><a href="#readyLibrary">⬇ Ready Notes &amp; Plans</a><a href="#lessonBuilder">Lesson Notes</a><a href="#lessonPlan">Lesson Plan</a><a href="#practicals">Practicals</a><a href="#dashboard">Dashboard</a><a href="#library">Library</a><a href="#pathways">Exams</a><a href="#cbt">CBT</a><a href="#builders">Builders</a><a href="#aiTools">AI Drafts</a><a href="#pricing">Free Pricing</a><a href="#legal">Safety & Legal</a><a href="#roadmap">Roadmap</a></nav><main id="main">
+<section class="card" id="readyLibrary"><h2>⬇ Ready-Made Lesson Notes &amp; Lesson Plans — Click and Download</h2>
+<p class="muted"><strong>No filling forms.</strong> Find your class, subject and topic below, then tap <strong>Download Note</strong> or <strong>Download Plan</strong>. A complete original Nigerian-format file downloads immediately to your phone. Edit the teacher name, week and examples to match your school scheme before teaching.</p>
+<div class="grid noprint"><div><label for="readyQ">Search topic</label><input id="readyQ" placeholder="e.g. fractions, genetics, essay, acids"></div>
+<div><label for="readyClass">Class</label><select id="readyClass"><option value="">All classes: Primary 1–SS3</option></select></div>
+<div><label for="readySubject">Subject</label><select id="readySubject"><option value="">All subjects</option></select></div></div>
+<p class="muted" id="readyCount" aria-live="polite"></p><p class="muted" id="readyStatus" aria-live="polite"></p>
+<div class="readygrid" id="readyGrid"></div>
+<div class="noprint" style="text-align:center;margin-top:16px"><button class="gold" id="readyMore" onclick="readyShowMore()">Show more notes &amp; plans</button></div></section>
+
 <section class="card noprint"><h2>Find your class & subject</h2>
 <div class="grid"><div><label>Search</label><input id="q" placeholder="e.g. fractions, biology, curriculum"></div>
 <div><label>Level</label><select id="level"><option value="">All levels</option><option>Primary</option><option>Junior Secondary</option><option>Senior Secondary</option><option>All Levels</option></select></div>
@@ -430,4 +447,179 @@ function buildLessonPlan(){const c=lpClass.value,sub=lpSubject.value||'Subject',
 try{lpClass.innerHTML=CLASSES.map(c=>`<option>${c}</option>`).join('')}catch(e){}
 try{build();buildPractical();buildScheme();buildWorksheet();buildLessonPlan();buildAI()}catch(e){console.error(e)}
 document.querySelectorAll('button').forEach(b=>{if(/Print \/ Save PDF/.test(b.textContent)&&!b.getAttribute('onclick').includes('printOutput')){const pre=b.closest('section')?.querySelector('pre');if(pre)b.onclick=()=>printOutput(pre.id,'POYMTECH Teachers')}});document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const pre=b.closest('section')?.querySelector('pre');if(pre&&/build|create/i.test(b.textContent))setTimeout(()=>pre.scrollIntoView({behavior:'smooth',block:'start'}),100)}));
+
+/*READY LIBRARY*/
+const READY_SEQ={
+ENG:[["Alphabet Sounds A–Z","Every letter has a name and a sound","a–apple, b–ball, c–cat with picture cards"],["Simple Words (CVC)","Blend three sounds to read a word","c-a-t = cat, p-e-n = pen"],["Nouns","A noun names a person, place, animal or thing","teacher, Ilorin, goat, book"],["Simple Sentences","A sentence begins with a capital letter and ends with a full stop","The boy is reading."],["Verbs","A verb is an action word","run, write, eat, sing"],["Reading Comprehension","Read carefully, then answer from the passage","Who? Where? Why? questions on a short story"],["Adjectives","An adjective describes a noun","a tall boy, a red bag"],["Paragraph Writing","A paragraph has one main idea with supporting sentences","My School: topic sentence + 4 sentences"],["Tenses","Present, past and future show when an action happens","I go / I went / I will go"],["Informal Letter Writing","Write to a friend with address, greeting, body and closing","Letter to a friend about your holiday"],["Parts of Speech","Words do different jobs in a sentence","noun, verb, adjective, adverb, pronoun"],["Summary Writing","Pick the main points and write them briefly in your own words","Summarise a passage in 5 sentences"],["Concord","Subject and verb must agree in number","He goes / They go"],["Narrative Essay","Tell a story with beginning, middle and end","The day I travelled to the village"],["Active and Passive Voice","Active: subject acts. Passive: subject receives the action","The teacher praised Ada / Ada was praised"],["Descriptive Essay","Use the five senses to paint a picture with words","Describe our school market day"],["Reported Speech","Report what someone said without exact words","She said that she was happy"],["Argumentative Essay","Give reasons for and against, then your conclusion","Should phones be allowed in school?"],["Lexis and Structure","Choose words and structures that fit the sentence correctly","Synonyms, antonyms and sentence completion drills"],["Expository Essay","Explain how or why something happens, step by step","How to prepare for examinations"],["Comprehension Skills","Find main idea, inference and word meanings in context","WAEC-style passage practice"],["Speech Writing","Address an audience with greeting, points and closing appeal","Speech on discipline at assembly"],["WAEC/NECO Essay Types","Narrative, descriptive, expository, argumentative and letter formats","Plan points before writing; 450 words"],["Oral English Sounds","Vowel and consonant sounds, stress and intonation","/i:/ sheep vs /ɪ/ ship; word stress practice"]],
+MATH:[["Counting Numbers 1–100","Count, read and write numbers in order","Count bottle tops in tens"],["Addition of Numbers","Join groups together to find the total","7 + 5 = 12 using counters"],["Subtraction","Take away to find what remains","15 − 6 = 9"],["Multiplication Tables","Repeated addition makes multiplication","4 × 3 = 4+4+4 = 12"],["Introduction to Fractions","A fraction is part of a whole","1/2 of an orange; shade 1/4 of a shape"],["Measurement of Length","Measure with ruler in centimetres and metres","Measure your desk and book"],["Place Value","Position of a digit gives its value","In 4,572: 4 thousands, 5 hundreds"],["Division","Share equally into groups","24 ÷ 4 = 6"],["Decimals","Decimals show parts smaller than one whole","0.5 = 1/2; money ₦2.50"],["Area and Perimeter","Perimeter is distance round; area is surface covered","Rectangle 5cm × 3cm: P=16cm, A=15cm²"],["Ratio","Compare quantities in order","Boys:girls = 2:3"],["Percentages","Percent means out of one hundred","25% of 200 = 50"],["Integers","Positive and negative whole numbers on a number line","−3 + 5 = 2"],["Algebraic Expressions","Letters stand for unknown numbers","Simplify 3x + 2x = 5x"],["Linear Equations","Find the unknown by balancing both sides","x + 7 = 15, x = 8"],["Angles","Measure turns in degrees; angles on a straight line sum to 180°","Find missing angle 180−65=115°"],["Pythagoras Theorem","In a right-angled triangle a²+b²=c²","3-4-5 triangle"],["Statistics: Mean","Mean = sum of values ÷ number of values","Mean of 4,6,8 is 6"],["Indices and Logarithms","Laws of indices simplify powers","2³ × 2² = 2⁵ = 32"],["Quadratic Equations","Solve ax²+bx+c=0 by factorisation or formula","x²−5x+6=0 → x=2 or 3"],["Trigonometry","SOH CAH TOA in right-angled triangles","sin θ = opposite/hypotenuse"],["Sequences and Series","AP and GP follow patterns","2,5,8,11… common difference 3"],["Probability","Probability = favourable outcomes ÷ total outcomes","P(head) = 1/2"],["Circle Theorems","Angle in a semicircle is 90°; same segment angles are equal","WAEC diagram practice"]],
+SCI:[["Living and Non-Living Things","Living things grow, feed, move and reproduce","Goat and mango tree vs stone and chair"],["Parts of the Body","Name parts and their uses","Eyes see, ears hear, nose smells"],["Plants Around Us","Plants need water, sunlight and air","Observe school garden plants"],["Water and Its Uses","Water is for drinking, washing, farming and cooking","Keep water clean and covered"],["Animals and Habitats","Animals live where they find food and shelter","Fish in water, birds in trees"],["Simple Machines","Lever, pulley and inclined plane make work easier","Bottle opener is a lever"],["States of Matter","Solid, liquid and gas","Ice → water → steam"],["Food and Nutrition","Balanced diet contains all food classes","Yam, beans, vegetables, egg, orange"],["Human Skeleton","Bones support, protect and help movement","Skull protects the brain"],["Electricity Safety","Never touch bare wires or wet switches","Switch off before repairs; call an adult"],["Reproduction in Plants","Flowers make seeds for new plants","Pollination by insects and wind"],["Earth and Space","Earth rotates causing day and night","Sun, moon and stars observation"],["Introduction to Cells","Cell is the smallest unit of life","Onion cell under microscope/diagram"],["Energy and Its Forms","Energy makes things happen: heat, light, sound, movement","Torch: chemical → light + heat"],["Digestive System","Food is broken down and absorbed in the alimentary canal","Mouth → stomach → small intestine"],["Acids and Bases (Introduction)","Indicators change colour in acids and alkalis","Litmus: acid turns blue litmus red"],["Introduction to Genetics","Traits pass from parents to offspring","Eye colour and height examples"],["Ecology","Living things interact with their environment","Food chain: grass → goat → human"],["Cell Biology","Plant and animal cells: nucleus, cytoplasm, membrane","Labelled diagrams and functions"],["Classification of Living Things","Group organisms by shared features","Kingdoms and binomial naming"],["Respiration","Cells release energy from glucose","Glucose + oxygen → energy + CO₂ + water"],["Reproduction in Mammals","Fertilisation, gestation and birth","Compare with egg-laying animals"],["Genetics and Heredity","Monohybrid cross and ratios","Tt × Tt gives 3:1 phenotype ratio"],["Ecology and Environment","Ecosystem, pollution and conservation","WAEC practical: quadrat sampling"]],
+DIG:[["Parts of a Computer","Monitor, keyboard, mouse and system unit","Point and name each part"],["Keyboard Skills","Letters, numbers, spacebar and enter key","Type your name"],["Mouse Skills","Click, double-click and drag","Open and close a window"],["Drawing with Computer","Use shapes and colours to draw","Draw a house in Paint"],["Word Processing Introduction","Type, save and print a document","Type a short paragraph"],["Internet Safety","Never share personal information online","Tell a trusted adult about strange messages"],["Files and Folders","Organise work in named folders","Create folder: My Class Work"],["Typing Practice","Home-row keys and correct posture","asdf jkl; practice"],["Presentation Skills","Slides with title, points and pictures","3 slides about my school"],["Email Basics","Send and receive messages with an address","Parts of an email"],["Spreadsheet Introduction","Rows, columns and cells hold data","Class scores table"],["Online Safety and Ethics","Respect others; do not copy work as your own","Strong passwords, kind comments"],["Computer Hardware","Input, output and storage devices","Keyboard, printer, flash drive"],["Operating Systems","Software that manages the computer","Windows/Android functions"],["Word Processing Skills","Formatting, tables and page layout","Bold title, numbered list"],["Spreadsheet Formulas","SUM and AVERAGE calculate quickly","=SUM(B2:B6)"],["Internet and the Web","Browsers, websites and search engines","Search safely for homework help"],["Programming Basics","Instructions in sequence; Scratch blocks","Move a sprite 10 steps"]],
+SOC:[["My Family","Family members care for one another","Draw and label your family"],["School Rules","Rules keep us safe and help us learn","Come early; respect teachers"],["Community Helpers","Doctors, teachers, farmers and police serve us","Match helper to tool"],["Road Safety","Look left, right, left before crossing","Use zebra crossing"],["Nigerian States","Nigeria has 36 states and the FCT","Find Kwara State on the map"],["Good Citizenship","Obey laws, be honest and help others","Keep environment clean"],["National Symbols","Flag, coat of arms, anthem and pledge","Green-white-green meanings"],["Rights and Duties","Every right comes with a duty","Right to education; duty to study"],["Government in Nigeria","Federal, state and local governments","Governor leads a state"],["Drug Abuse Prevention","Say no to harmful substances","Report sellers to trusted adults"],["Democracy","Citizens vote to choose leaders","Class election practice"],["National Unity","Many cultures, one Nigeria","Respect languages and religions"]],
+TECH:[["Safety in the Workshop","Rules prevent injury","Goggles, no loose clothing"],["Hand Tools","Measure, cut and join with correct tools","Tape, saw, hammer, screwdriver"],["Materials: Wood and Metal","Properties decide uses","Hardwood for furniture"],["Simple Machines","Lever, pulley, wheel and axle","Calculate mechanical advantage"],["Drawing Instruments","T-square, set square, compass","Draw straight lines and circles"],["Energy Sources","Renewable and non-renewable energy","Solar vs petrol generator"]],
+BUS:[["Meaning of Business","Buying, selling and services to meet needs","Market woman and tailor examples"],["Office Documents","Letters, memo, invoice and receipt","Write a simple receipt"],["Introduction to Bookkeeping","Record money in and out","Cash book entries"],["Marketing","Product, price, place and promotion","Advertise school snacks"],["Entrepreneurship","Start and manage a business idea","Identify a community need"],["Business Ethics","Honesty and fairness in business","Correct change, true measures"]],
+CHEM:[["Atomic Structure","Protons, neutrons, electrons and shells","Sodium 2,8,1"],["Periodic Table","Groups and periods show patterns","Group 1 alkali metals"],["Chemical Bonding","Ionic and covalent bonds","NaCl ionic; H₂O covalent"],["Acids, Bases and Salts","pH, neutralisation and salt preparation","HCl + NaOH → NaCl + H₂O"],["Introduction to Organic Chemistry","Hydrocarbons: alkanes, alkenes, alkynes","Methane CH₄; ethene C₂H₄"],["Electrolysis","Electric current decomposes electrolytes","Electrolysis of dilute H₂SO₄"]],
+PHYS:[["Motion and Speed","Speed = distance ÷ time","60 km in 2 h = 30 km/h"],["Newton's Laws of Motion","Force causes acceleration F=ma","Push a trolley harder, faster"],["Work, Energy and Power","Work = force × distance; power = work ÷ time","Lift 10N through 2m = 20J"],["Waves","Transverse and longitudinal waves; v=fλ","Sound and light examples"],["Electric Circuits","Series and parallel; V=IR","Calculate current in a bulb"],["Magnetism and Electromagnetic Induction","Moving magnet induces current","Generator principle"]],
+ECON:[["Scarcity and Choice","Limited resources, unlimited wants","Opportunity cost examples"],["Demand and Supply","Price and quantity relationships","Demand curve slopes downward"],["Market Structures","Perfect competition to monopoly","Many sellers vs one seller"],["Money and Banking","Functions of money; central and commercial banks","CBN roles"],["Inflation","General rise in prices; causes and effects","Fixed income suffers"],["International Trade","Exports, imports and balance of payments","Nigeria exports crude oil"]]
+};
+const READY_SUBJECTS={
+Primary:[["English Studies","ENG"],["Mathematics","MATH"],["Basic Science","SCI"],["Social & Citizenship Studies","SOC"],["Basic Digital Literacy","DIG"]],
+"Junior Secondary":[["English Studies","ENG"],["Mathematics","MATH"],["Basic Science","SCI"],["Basic Technology","TECH"],["Business Studies","BUS"],["Basic Digital Literacy","DIG"]],
+"Senior Secondary":[["English Language","ENG"],["General Mathematics","MATH"],["Biology","SCI"],["Chemistry","CHEM"],["Physics","PHYS"],["Economics","ECON"]]};
+const READY=[];
+CLASSES.forEach((cls,ci)=>{const lvl=levelOf(cls);READY_SUBJECTS[lvl].forEach(([sub,code])=>{
+const seq=READY_SEQ[code];let start;
+if(code==="SOC")start=ci*2;else if(code==="DIG")start=ci*2;
+else if(["TECH","BUS"].includes(code))start=(ci-6)*2;
+else if(["CHEM","PHYS","ECON"].includes(code))start=(ci-9)*2;
+else start=ci*2;
+seq.slice(start,start+2).forEach(t=>{if(t)READY.push({cls,sub,topic:t[0],key:t[1],ex:t[2]})});
+})});
+let readyShown=24;
+function readySlug(x){return x.replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function readyNoteText(r){return `LESSON NOTE
+School: ________________________________
+Subject: ${r.sub}
+Class: ${r.cls}
+Term / Week: ____________  Date: ____________
+Duration: 40 minutes
+Topic: ${r.topic}
+Teacher: ________________________________
+
+BEHAVIOURAL OBJECTIVES
+By the end of the lesson, learners should be able to:
+1. Explain ${r.topic} correctly in their own words.
+2. Give at least two correct examples related to ${r.topic}.
+3. Answer class questions and complete an exercise on ${r.topic}.
+
+INSTRUCTIONAL MATERIALS
+Board and marker/chalk, approved ${r.sub} textbook, chart or flashcards on ${r.topic}, local objects/pictures, learners' notebooks.
+
+REFERENCE MATERIALS
+NERDC Curriculum (${r.cls} ${r.sub}); school scheme of work; approved textbook. Confirm the topic/week against your school scheme.
+
+PREVIOUS KNOWLEDGE
+Learners have met related ideas in earlier lessons and daily life. Ask two questions to link what they know to ${r.topic}.
+
+SET INDUCTION (3–5 minutes)
+Show a picture/object or tell a short real-life story connected with ${r.topic}. Ask: What do you notice? Where have you seen this before?
+
+PRESENTATION
+Step 1 — Meaning and key idea
+${r.key}. Write the key words on the board. Learners repeat and copy them.
+Example: ${r.ex}.
+
+Step 2 — Guided practice
+Work through another example together. Ask checking questions. Learners discuss in pairs and give their own examples of ${r.topic}. Correct misconceptions immediately.
+
+Step 3 — Independent practice / class activity
+Learners complete a short exercise or safe class activity on ${r.topic}. Move round, support slow learners with simpler examples and give fast learners an extension question.
+
+BOARD SUMMARY
+Topic: ${r.topic}
+Key point: ${r.key}.
+Example: ${r.ex}.
+Remember: Always check your answer and give a reason/example.
+
+EVALUATION
+1. What is the main idea of ${r.topic}?
+   Expected answer: ${r.key}.
+2. Give two examples related to ${r.topic}.
+   Expected answer: ${r.ex} (accept other correct examples).
+3. Why is ${r.topic} important in daily life / examinations?
+   Accept a clear, correct reason from the lesson.
+
+CONCLUSION
+Summarise the key point. Ask three learners to state one thing they learnt about ${r.topic}.
+
+ASSIGNMENT
+Write five sentences / solve five questions on ${r.topic} in your notebook. Bring one real-life example to the next lesson.
+
+REMARK: ______________________________________________
+
+Teacher's signature: ____________   Head Teacher / HOD: ____________
+
+Original POYMTECH Teachers note — free for Nigerian teachers. Edit before use.`}
+function readyPlanText(r){return `LESSON PLAN
+School: ________________________________
+Subject: ${r.sub}
+Class: ${r.cls}
+Topic: ${r.topic}
+Term / Week: ____________  Date: ____________
+Duration: 40 minutes
+Teacher: ________________________________
+
+LEARNING OBJECTIVES
+By the end of the lesson, learners should be able to:
+1. Explain ${r.topic} in their own words.
+2. Give at least two correct examples.
+3. Complete an exercise on ${r.topic} correctly.
+
+INSTRUCTIONAL MATERIALS
+Board, approved textbook, chart/flashcards on ${r.topic}, local objects/pictures, notebooks.
+
+PREVIOUS KNOWLEDGE
+Learners know related ideas from earlier lessons and daily life.
+
+LESSON PROCEDURE
+Starter / Set Induction (5 minutes)
+Teacher: Shows picture/object/story on ${r.topic} and asks guiding questions.
+Learners: Observe, answer and predict.
+
+Step 1 — Presentation (12 minutes)
+Teacher: Explains the key idea — ${r.key}. Uses this example: ${r.ex}. Writes key words and summary on the board.
+Learners: Listen, repeat key words, ask questions and copy notes.
+
+Step 2 — Guided Practice (10 minutes)
+Teacher: Works through examples with the class and checks understanding.
+Learners: Discuss in pairs, give examples and attempt guided questions.
+
+Step 3 — Independent Practice / Activity (8 minutes)
+Teacher: Gives exercise or safe class activity; supports slow learners; extension task for fast learners.
+Learners: Work independently and record answers/observations.
+
+DIFFERENTIATION
+Support: simpler examples, peer help, extra time.
+Challenge: extension questions requiring explanation/application.
+
+ASSESSMENT / EVALUATION (5 minutes)
+1. State the main idea of ${r.topic}. (${r.key})
+2. Give two examples. (${r.ex} or other correct examples)
+3. Short written exercise from the textbook/board.
+
+CLOSURE
+Teacher summarises; learners state one thing learnt.
+
+HOMEWORK
+Complete five questions/sentences on ${r.topic}; bring a real-life example.
+
+TEACHER REFLECTION
+What worked well? ______________________________
+What will I improve next lesson? ______________________________
+
+Teacher's signature: ____________   Head Teacher / HOD: ____________
+
+Original POYMTECH Teachers plan — free for Nigerian teachers. Edit before use.`}
+function downloadReady(i,kind){const r=READY[i];if(!r)return;
+const txt=kind==="plan"?readyPlanText(r):readyNoteText(r);
+const name=readySlug(r.cls+" "+r.sub+" "+r.topic)+(kind==="plan"?"-Lesson-Plan.txt":"-Lesson-Note.txt");
+const blob=new Blob([txt],{type:"text/plain;charset=utf-8"});
+const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+document.body.appendChild(a);a.click();
+setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},600);
+const st=document.getElementById("readyStatus");if(st)st.textContent="⬇ Downloading "+name+" — check your phone Downloads folder.";}
+function readyFiltered(){const q=(document.getElementById("readyQ").value||"").toLowerCase();
+const c=document.getElementById("readyClass").value,sub=document.getElementById("readySubject").value;
+return READY.map((r,i)=>({r,i})).filter(({r})=>(!c||r.cls===c)&&(!sub||r.sub===sub)&&((r.cls+" "+r.sub+" "+r.topic+" "+r.key).toLowerCase().includes(q)))}
+function renderReady(){const list=readyFiltered();
+document.getElementById("readyCount").textContent=list.length+" ready-made lesson notes & plans found — tap Download Note or Download Plan on any card.";
+document.getElementById("readyGrid").innerHTML=list.slice(0,readyShown).map(({r,i})=>`<article class="readycard"><div class="tag">${r.cls} • ${r.sub}</div><h3>${r.topic}</h3><p class="muted">${r.key}.</p><details><summary>Preview</summary><p class="muted">Example: ${r.ex}.<br>Download contains full objectives, presentation steps, evaluation with expected answers, assignment and signature lines.</p></details><div class="dlrow"><button class="dl" onclick="downloadReady(${i},'note')">⬇ Download Note</button><button class="dl dlplan" onclick="downloadReady(${i},'plan')">⬇ Download Plan</button></div></article>`).join("")||'<p class="muted">No note matches — clear the search or choose another class/subject.</p>';
+document.getElementById("readyMore").style.display=list.length>readyShown?"":"none";}
+function readyShowMore(){readyShown+=24;renderReady()}
+(function(){const rc=document.getElementById("readyClass"),rs=document.getElementById("readySubject");
+CLASSES.forEach(c=>{const o=document.createElement("option");o.textContent=c;rc.appendChild(o)});
+[...new Set(READY.map(r=>r.sub))].sort().forEach(x=>{const o=document.createElement("option");o.textContent=x;rs.appendChild(o)});
+["readyQ","readyClass","readySubject"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{readyShown=24;renderReady()}));
+renderReady();})();
+/*END READY LIBRARY*/
+
 </script></body></html>
