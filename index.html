@@ -94,6 +94,16 @@ button.dlplan{background:#b45309}
 <div class="noprint"><button onclick="saveProfile()">Save my dashboard</button> <button class="gold" onclick="exportData()">Export my data (JSON)</button> <button onclick="clearData()">Delete my device data</button></div>
 <div id="dashOut" aria-live="polite" style="margin-top:14px"></div></section>
 
+<section class="card" id="teacherWorkspace"><h2>Teacher Workspace — My Drafts &amp; Submit a Resource <span class="tag">Saved on this device • pending review</span></h2>
+<p class="muted">From the POYMTECH starter code, adapted safely for this free website: save your own lesson note, plan, scheme, practical or worksheet draft on this phone, download it anytime, and keep it marked <strong>Pending review</strong>. Nothing is uploaded or published automatically — a future secure account system will add editorial approval before anything goes public. Only submit original work or material you have permission to share.</p>
+<div class="grid noprint"><div><label for="twTitle">Title</label><input id="twTitle" placeholder="e.g. SS1 Biology — Cell Structure"></div>
+<div><label for="twClass">Class</label><select id="twClass"></select></div>
+<div><label for="twSubject">Subject</label><input id="twSubject" placeholder="e.g. Biology"></div>
+<div><label for="twType">Type</label><select id="twType"><option>Lesson Note</option><option>Lesson Plan</option><option>Scheme of Work</option><option>Practical Guide</option><option>Worksheet</option></select></div></div>
+<div class="noprint"><label for="twContent">Content</label><textarea id="twContent" rows="7" placeholder="Write or paste your original draft here. Check facts, curriculum alignment and age suitability before use."></textarea></div>
+<div class="noprint"><button onclick="saveTeacherDraft()">Save draft on this device</button></div>
+<p class="muted" id="twStatus" aria-live="polite"></p><div id="twOut"></div></section>
+
 <section class="card" id="pathways"><h2>Examination Pathways — WAEC • NECO • JAMB • NABTEB • BECE • Common Entrance</h2>
 <p class="muted">Original POYMTECH preparation guidance. This site is not affiliated with any examination body and does not predict live questions. Always confirm current syllabus, subject combinations, timetable and entry rules from the official body and your school.</p>
 <div class="res" id="pathCards"></div></section>
@@ -620,6 +630,24 @@ CLASSES.forEach(c=>{const o=document.createElement("option");o.textContent=c;rc.
 [...new Set(READY.map(r=>r.sub))].sort().forEach(x=>{const o=document.createElement("option");o.textContent=x;rs.appendChild(o)});
 ["readyQ","readyClass","readySubject"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{readyShown=24;renderReady()}));
 renderReady();})();
+/* Teacher Workspace drafts (adapted from starter code; device-only, pending review) */
+function teacherDrafts(){return LS.get('drafts',[]).filter(x=>x&&x.content)}
+function renderTeacherDrafts(){const out=document.getElementById('twOut');if(!out)return;const all=LS.get('drafts',[]);
+ const mine=all.map((x,i)=>({x,i})).filter(o=>o.x&&o.x.content);
+ out.innerHTML=mine.length?mine.map(({x,i})=>`<article class="readycard"><div class="tag">${esc(x.classLevel||'')} • ${esc(x.subject||'')} • ${esc(x.kind||x.type||'Draft')} • ${esc(x.status||'Pending review')}</div><h3>${esc(x.title)}</h3><p class="muted">${esc(x.date||'')}</p><details><summary>Preview</summary><pre style="white-space:pre-wrap">${esc(x.content)}</pre></details><div class="dlrow"><button class="dl" onclick="downloadTeacherDraft(${i})">⬇ Download draft</button><button class="dl dlplan" onclick="deleteTeacherDraft(${i})">Delete draft</button></div></article>`).join(''):'<p class="muted">No saved drafts yet on this device.</p>';}
+function saveTeacherDraft(){const title=document.getElementById('twTitle').value.trim(),content=document.getElementById('twContent').value.trim();
+ if(title.length<3||content.length<10){alert('Enter a title and draft content (at least 10 characters).');return;}
+ const d=LS.get('drafts',[]);d.push({title,classLevel:document.getElementById('twClass').value,subject:document.getElementById('twSubject').value.trim(),kind:document.getElementById('twType').value,content,status:'Pending review',date:new Date().toLocaleDateString()});
+ LS.set('drafts',d);document.getElementById('twTitle').value='';document.getElementById('twContent').value='';
+ document.getElementById('twStatus').textContent='Saved on this device as Pending review. It has not been uploaded or published.';
+ renderTeacherDrafts();if(typeof renderAdmin==='function')renderAdmin();}
+function downloadTeacherDraft(i){const x=LS.get('drafts',[])[i];if(!x)return;
+ const txt=`${x.title}\nClass: ${x.classLevel||''}\nSubject: ${x.subject||''}\nType: ${x.kind||x.type||'Draft'}\nStatus: ${x.status||'Pending review'}\n\n${x.content}\n\nTEACHER REVIEW REQUIRED: Check facts, curriculum alignment, age suitability and school requirements before use.`;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));
+ a.download=(x.title.replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'')||'poymtech-draft')+'.txt';document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},600);}
+function deleteTeacherDraft(i){if(!confirm('Delete this draft from this device?'))return;const d=LS.get('drafts',[]);d.splice(i,1);LS.set('drafts',d);renderTeacherDrafts();if(typeof renderAdmin==='function')renderAdmin();}
+(function(){const sel=document.getElementById('twClass');if(sel&&typeof CLASSES!=='undefined')CLASSES.forEach(c=>{const o=document.createElement('option');o.textContent=c;sel.appendChild(o)});renderTeacherDrafts();})();
 /*END READY LIBRARY*/
 
 </script></body></html>
