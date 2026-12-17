@@ -31,19 +31,34 @@ nav.top{position:sticky;top:0;z-index:5;background:#064e3b;padding:10px 14px;dis
 button.dl{min-height:56px;font-size:17px;padding:12px 8px;border-radius:14px;width:100%}
 button.dlplan{background:#b45309}
 @media(max-width:420px){.dlrow{grid-template-columns:1fr}button.dl{min-height:58px;font-size:18px}}
+.classgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0 22px}
+button.classcard{background:#ecfdf5;color:#064e3b;border:2px solid #047857;border-radius:18px;padding:18px 14px;text-align:left;min-height:118px;display:flex;flex-direction:column;gap:5px;width:100%}
+button.classcard:active,button.classcard:hover{background:#047857;color:#fff}
+button.classcard .cname{font-size:24px;font-weight:900;line-height:1.1}
+button.classcard .cmeta{font-size:14px;font-weight:700;opacity:.85}
+button.classcard .copen{margin-top:auto;font-size:15px;font-weight:900;color:#b45309}
+button.classcard:hover .copen,button.classcard:active .copen{color:#fbbf24}
+.readygroup{font-size:19px;color:#064e3b;margin:20px 0 4px}
+.readyhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 4px}
+.readyhead h3{font-size:26px;margin:0;color:#064e3b}
+button.backbtn{background:#fff;color:#065f46;border:2px solid #047857;min-height:52px}
+.subjectgroup{margin:22px 0 0}
+.subjectgroup>h4{font-size:20px;color:#065f46;border-bottom:3px solid #fbbf24;padding-bottom:6px;margin:0 0 12px}
+.stepnote{background:#ecfdf5;border:1.5px solid #a7f3d0;border-radius:14px;padding:12px 14px;font-weight:700;color:#065f46}
+@media(max-width:420px){.classgrid{grid-template-columns:1fr 1fr;gap:10px}button.classcard{min-height:112px;padding:15px 12px}button.classcard .cname{font-size:21px}.readyhead h3{font-size:23px}}
+
 </style></head><body><a class="skip" href="#dashboard">Skip to dashboard</a>
 <header><div class="wrap"><div class="brand">POYMTECH <span>TEACHERS</span></div>
 <h1>Free Lesson Notes, Practicals, Lesson Plans & Curriculum for Nigerian Teachers</h1>
 <p class="sub">Primary 1 / Basic 1 to SS3 — all subjects. Build a complete lesson note and a safe class practical for any class, use original SS3 WAEC/NECO specimen-style practice guides and a 2000–2026 year-band practice archive with answers kept in a separate segment, and open verified curriculum and official examination sources. No payment for POYMTECH guides. No copied notes or specimens.</p>
 <div class="stats"><div class="stat">⬇ 570 Ready Notes &amp; Plans — Nigerian Curriculum, All Subjects</div><div class="stat">12 Classes: JSS 1–SS3 + Primary 1–6</div><div class="stat">All Subjects</div><div class="stat">18 Verified Sources</div><div class="stat">Practicals: Pry 1–SS3</div><div class="stat">SS3 WAEC & NECO Practical Guides</div><div class="stat">Practice Archive: 2000–2026 Bands</div><div class="stat">Separate Answer Room</div><div class="stat">Student & Teacher Dashboards</div><div class="stat">Timed CBT</div><div class="stat">WAEC • NECO • JAMB • NABTEB • BECE • Common Entrance</div></div></div></header>
 <nav class="top noprint" aria-label="Main"><a href="#readyLibrary">⬇ Ready Notes &amp; Plans</a><a href="#lessonBuilder">Lesson Notes</a><a href="#lessonPlan">Lesson Plan</a><a href="#practicals">Practicals</a><a href="#dashboard">Dashboard</a><a href="#library">Library</a><a href="#pathways">Exams</a><a href="#cbt">CBT</a><a href="#builders">Builders</a><a href="#aiTools">AI Drafts</a><a href="#pricing">Free Pricing</a><a href="#legal">Safety & Legal</a><a href="#roadmap">Roadmap</a></nav><main id="main">
-<section class="card" id="readyLibrary"><h2>⬇ Ready-Made Lesson Notes &amp; Lesson Plans — Click and Download</h2>
-<p class="muted"><strong>Nigerian curriculum coverage:</strong> JSS 1–SS3 first, then Primary 1/Basic 1–Primary 6, every subject listed for each level below (14 Primary, 18 JSS and 49 Senior Secondary subjects including trade/vocational options; schools offer approved combinations). Cards are labelled by curriculum source. <strong>No filling forms.</strong> Find your class, subject and topic below, then tap <strong>Download Note</strong> or <strong>Download Plan</strong>. A complete original Nigerian-format file downloads immediately to your phone. Edit the teacher name, week and examples to match your school scheme before teaching.</p>
-<div class="grid noprint"><div><label for="readyQ">Search topic</label><input id="readyQ" placeholder="e.g. fractions, genetics, essay, acids"></div>
-<div><label for="readyClass">Class</label><select id="readyClass"><option value="">All classes: JSS 1–SS3, then Primary 1–6</option></select></div>
-<div><label for="readySubject">Subject</label><select id="readySubject"><option value="">All subjects</option></select></div></div>
+<section class="card" id="readyLibrary"><h2>⬇ Ready-Made Lesson Notes &amp; Lesson Plans</h2>
+<p class="stepnote">Step 1: Tap your class below. &nbsp;Step 2: Choose the subject and topic. &nbsp;Step 3: Tap <strong>Download Note</strong> or <strong>Download Plan</strong> — the complete file downloads immediately to your phone. No filling forms.</p>
+<p class="muted"><strong>Nigerian curriculum:</strong> JSS 1–SS3 first, then Primary 1/Basic 1–Primary 6 — every subject listed for each level (14 Primary, 18 JSS and 49 Senior Secondary subjects including trade/vocational options; schools offer approved combinations). Every note and plan is labelled by curriculum source. Edit the teacher name, week and examples to match your school scheme before teaching.</p>
+<div class="noprint"><label for="readyQ">🔎 Search all lesson notes &amp; plans</label><input id="readyQ" type="search" placeholder="e.g. fractions, genetics, essay, acids"></div>
 <p class="muted" id="readyCount" aria-live="polite"></p><p class="muted" id="readyStatus" aria-live="polite"></p>
-<div class="readygrid" id="readyGrid"></div>
+<div id="readyView"></div>
 <div class="noprint" style="text-align:center;margin-top:16px"><button class="gold" id="readyMore" onclick="readyShowMore()">Show more notes &amp; plans</button></div></section>
 
 <section class="card noprint"><h2>Find your class & subject</h2>
@@ -665,19 +680,52 @@ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=
 document.body.appendChild(a);a.click();
 setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},600);
 const st=document.getElementById("readyStatus");if(st)st.textContent="⬇ Downloading "+name+" — check your phone Downloads folder.";}
-function readyFiltered(){const q=(document.getElementById("readyQ").value||"").toLowerCase();
-const c=document.getElementById("readyClass").value,sub=document.getElementById("readySubject").value;
-return READY.map((r,i)=>({r,i})).filter(({r})=>(!c||r.cls===c)&&(!sub||r.sub===sub)&&((r.cls+" "+r.sub+" "+r.topic+" "+r.key+" "+(r.curriculum||'')).toLowerCase().includes(q)))}
-function renderReady(){const list=readyFiltered();
-document.getElementById("readyCount").textContent=list.length+" ready-made lesson notes & plans found — tap Download Note or Download Plan on any card.";
-document.getElementById("readyGrid").innerHTML=list.slice(0,readyShown).map(({r,i})=>`<article class="readycard"><div class="tag">${r.cls} • ${r.sub}</div><h3>${r.topic}</h3><p class="muted">${r.key}.</p><p class="muted"><strong>Curriculum:</strong> ${r.curriculum||''}</p><details><summary>Preview</summary><p class="muted">Example: ${r.ex}.<br>Download contains full objectives, presentation steps, evaluation with expected answers, assignment and signature lines.</p></details><div class="dlrow"><button class="dl" onclick="downloadReady(${i},'note')">⬇ Download Note</button><button class="dl dlplan" onclick="downloadReady(${i},'plan')">⬇ Download Plan</button></div></article>`).join("")||'<p class="muted">No note matches — clear the search or choose another class/subject.</p>';
+let readyCls=null,readySubjectFilter="";
+function readyCardHTML(o,showCls){const r=o.r,i=o.i;
+return `<article class="readycard"><div class="tag">${showCls?esc(r.cls)+" • ":""}${esc(r.sub)}</div><h3>${esc(r.topic)}</h3><p class="muted">${esc(r.key)}.</p><p class="muted"><strong>Curriculum:</strong> ${esc(r.curriculum||'')}</p><details><summary>Preview</summary><p class="muted">Example: ${esc(r.ex)}.<br>Download contains full objectives, presentation steps, evaluation with expected answers, assignment and signature lines.</p></details><div class="dlrow"><button class="dl" onclick="downloadReady(${i},'note')">⬇ Download Note</button><button class="dl dlplan" onclick="downloadReady(${i},'plan')">⬇ Download Plan</button></div></article>`}
+function readyClassCard(cls){const lvl=levelOf(cls),n=READY.filter(r=>r.cls===cls).length;
+return `<button type="button" class="classcard" onclick="openReadyClass('${cls}')" aria-label="Open ${cls} lesson notes and lesson plans"><span class="cname">${cls}</span><span class="cmeta">${SUBJECTS[lvl].length} subjects • ${n} topics</span><span class="cmeta">Lesson Note + Plan each</span><span class="copen">Tap to open →</span></button>`}
+function renderReadyHome(){
+document.getElementById("readyCount").textContent="570 ready-made lesson notes & plans. Choose your class to begin.";
+document.getElementById("readyView").innerHTML=
+`<h3 class="readygroup">Junior &amp; Senior Secondary — JSS 1 to SS3</h3><div class="classgrid">${READY_CLASSES.slice(0,6).map(readyClassCard).join("")}</div>`+
+`<h3 class="readygroup">Primary — Primary 1 to Primary 6</h3><div class="classgrid">${READY_CLASSES.slice(6).map(readyClassCard).join("")}</div>`;
+document.getElementById("readyMore").style.display="none";}
+function readyGroupedHTML(list,showCls){
+const groups=[];list.forEach(o=>{const g=groups.find(x=>x.sub===o.r.sub&&(showCls?x.cls===o.r.cls:true));
+if(g)g.items.push(o);else groups.push({cls:o.r.cls,sub:o.r.sub,items:[o]})});
+return groups.map(g=>`<div class="subjectgroup"><h4>${showCls?esc(g.cls)+" — ":""}${esc(g.sub)}</h4><div class="readygrid">${g.items.map(o=>readyCardHTML(o,showCls)).join("")}</div></div>`).join("");}
+function renderReadyClass(){
+const all=READY.map((r,i)=>({r,i})).filter(o=>o.r.cls===readyCls);
+const list=all.filter(o=>!readySubjectFilter||o.r.sub===readySubjectFilter);
+const subjects=[...new Set(all.map(o=>o.r.sub))];
+document.getElementById("readyCount").textContent=readyCls+": "+list.length+" topic(s)"+(readySubjectFilter?" in "+readySubjectFilter:" across "+subjects.length+" subjects")+" — tap Download Note or Download Plan.";
+document.getElementById("readyView").innerHTML=
+`<div class="readyhead"><button type="button" class="backbtn" onclick="backReady()">← Back to all classes</button><h3>${esc(readyCls)} Lesson Notes &amp; Plans</h3></div>`+
+`<p class="muted">${esc(all[0]?all[0].r.curriculum:"")}</p>`+
+`<div class="noprint"><label for="readySubject">Choose subject</label><select id="readySubject" onchange="setReadySubject(this.value)"><option value="">All ${esc(readyCls)} subjects</option>${subjects.map(x=>`<option ${x===readySubjectFilter?"selected":""}>${esc(x)}</option>`).join("")}</select></div>`+
+readyGroupedHTML(list.slice(0,readyShown),false);
 document.getElementById("readyMore").style.display=list.length>readyShown?"":"none";}
+function renderReadySearch(q){
+const list=READY.map((r,i)=>({r,i})).filter(o=>(!readyCls||o.r.cls===readyCls)&&(o.r.cls+" "+o.r.sub+" "+o.r.topic+" "+o.r.key+" "+(o.r.curriculum||"")).toLowerCase().includes(q));
+document.getElementById("readyCount").textContent=list.length+" result(s) for “"+q+"”"+(readyCls?" in "+readyCls:" in all classes")+".";
+document.getElementById("readyView").innerHTML=
+`<div class="readyhead"><button type="button" class="backbtn" onclick="backReady()">← Back${readyCls?" to "+esc(readyCls):" to all classes"}</button><h3>Search results</h3></div>`+
+(list.length?readyGroupedHTML(list.slice(0,readyShown),true):'<p class="muted">No note matches — clear the search or try another word.</p>');
+document.getElementById("readyMore").style.display=list.length>readyShown?"":"none";}
+function renderReady(){const q=(document.getElementById("readyQ").value||"").trim().toLowerCase();
+if(q)renderReadySearch(q);else if(readyCls)renderReadyClass();else renderReadyHome();}
+function openReadyClass(cls){readyCls=cls;readySubjectFilter="";readyShown=24;
+document.getElementById("readyQ").value="";renderReady();
+document.getElementById("readyLibrary").scrollIntoView({behavior:"smooth",block:"start"});}
+function backReady(){const q=document.getElementById("readyQ");
+if(q.value.trim()){q.value="";readyShown=24;renderReady();}
+else{readyCls=null;readySubjectFilter="";readyShown=24;renderReady();}
+document.getElementById("readyLibrary").scrollIntoView({behavior:"smooth",block:"start"});}
+function setReadySubject(v){readySubjectFilter=v;readyShown=24;renderReady();}
 function readyShowMore(){readyShown+=24;renderReady()}
-(function(){const rc=document.getElementById("readyClass"),rs=document.getElementById("readySubject");
-READY_CLASSES.forEach(c=>{const o=document.createElement("option");o.textContent=c;rc.appendChild(o)});rc.value="JSS 1";
-[...new Set(READY.map(r=>r.sub))].sort().forEach(x=>{const o=document.createElement("option");o.textContent=x;rs.appendChild(o)});
-["readyQ","readyClass","readySubject"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{readyShown=24;renderReady()}));
-renderReady();})();
+document.getElementById("readyQ").addEventListener("input",()=>{readyShown=24;renderReady()});
+renderReady();
 /* Teacher Workspace drafts (adapted from starter code; device-only, pending review) */
 function teacherDrafts(){return LS.get('drafts',[]).filter(x=>x&&x.content)}
 function renderTeacherDrafts(){const out=document.getElementById('twOut');if(!out)return;const all=LS.get('drafts',[]);
